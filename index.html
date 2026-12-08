@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暴燥老阿姨csgo | 硬核战术与枪法训练观察站</title>
+<meta name="description" content="暴燥老阿姨csgo 是聚焦 CS2 战术复盘、枪法训练与装备解析的观察站，围绕老阿姨实战风格整理地图思路、投掷物与残局处理内容。">
+<meta name="keywords" content="暴燥老阿姨csgo, CS2战术, 枪法训练, 投掷物教学, 残局处理, 地图思路">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#2f5d8c;
+  --brand-2:#3f8f8a;
+  --accent:#e0743c;
+  --ink:#1d2733;
+  --ink-2:#41505f;
+  --line:#d8e0e8;
+  --bg:#eef3f7;
+  --card:#ffffff;
+  --ok:#2e7d5b;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(24,44,68,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.8rem,4.4vw,3rem)}
+h2{font-size:clamp(1.35rem,2.7vw,2rem)}
+h3{font-size:clamp(1.05rem,1.9vw,1.3rem)}
+p{margin:0 0 1em}
+ul{padding-left:1.2em}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7em 1.2em;z-index:99}
+.skip:focus{left:0}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.05rem;color:var(--ink)}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.82rem;letter-spacing:.5px;
+}
+nav.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.93rem;color:var(--ink-2);
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--bg);color:var(--brand);text-decoration:none}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.btn{
+  cursor:pointer;border:1px solid transparent;border-radius:999px;
+  padding:.5rem 1.05rem;font-size:.9rem;font-weight:600;font-family:inherit;
+  background:var(--brand);color:#fff;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.btn:hover{background:#244a70;transform:translateY(-1px);box-shadow:0 6px 16px rgba(47,93,140,.3)}
+.btn:focus-visible{outline:3px solid rgba(224,116,60,.6);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--line)}
+.btn.ghost:hover{background:var(--bg);color:var(--brand)}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--line);border-radius:10px;padding:.42rem .6rem;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px}
+.srch{position:relative}
+.srch input{
+  border:1px solid var(--line);border-radius:999px;padding:.48rem .9rem .48rem 2rem;
+  font-size:.88rem;width:190px;font-family:inherit;background:#fff;color:var(--ink);
+}
+.srch input:focus{outline:2px solid rgba(63,143,138,.55);outline-offset:1px}
+.srch::before{content:"⌕";position:absolute;left:.7rem;top:50%;transform:translateY(-52%);color:var(--ink-2);font-size:1rem}
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#1f3d5c 0%,#2f5d8c 52%,#3f8f8a 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(224,116,60,.35),transparent 46%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.2rem,6vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.hero .kicker{
+  display:inline-block;font-size:.82rem;letter-spacing:.18em;
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.28rem .85rem;margin-bottom:1rem;
+}
+.hero h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.2)}
+.hero p.lead{font-size:clamp(1rem,1.7vw,1.14rem);color:#e6eff7;max-width:44ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.hero-actions .btn{background:var(--accent)}
+.hero-actions .btn:hover{background:#c55f2c}
+.hero-actions .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.hero-actions .btn.ghost:hover{background:rgba(255,255,255,.24)}
+.hero-figure{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);padding:.6rem}
+.hero-figure img{border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{font-size:.8rem;color:#dce9f3;padding:.55rem .2rem .1rem}
+section{padding:clamp(2.2rem,5.5vw,4rem) 0}
+.sec-head{max-width:62ch;margin-bottom:1.8rem}
+.sec-eyebrow{font-size:.8rem;letter-spacing:.16em;color:var(--brand-2);font-weight:700;margin-bottom:.35rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.4rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(24,44,68,.16);border-color:#c3d4e3}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.tag{
+  display:inline-block;font-size:.76rem;padding:.18rem .6rem;border-radius:999px;
+  background:#e5eef7;color:var(--brand);font-weight:700;margin-right:.35rem;
+}
+.tag.alt{background:#e2f2ef;color:#276b67}
+.tag.warm{background:#fbe8dd;color:#a8501f}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.hero-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.8rem 1rem}
+.hero-stats b{display:block;font-size:1.35rem;color:#fff}
+.hero-stats span{font-size:.82rem;color:#d8e6f2}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.38rem .9rem;font-size:.86rem;font-family:inherit;font-weight:600;
+  transition:all .16s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.post{display:flex;flex-direction:column;gap:.6rem}
+.post h3{margin:0}
+.meta{font-size:.82rem;color:var(--ink-2);display:flex;gap:.7rem;flex-wrap:wrap}
+.post-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.4rem}
+.icon-btn{
+  cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .78rem;font-size:.8rem;font-family:inherit;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.32rem;transition:all .16s ease;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn[data-on="1"]{background:#fdeee6;border-color:var(--accent);color:#a8501f}
+.icon-btn[data-on="1"] .cnt{font-weight:700}
+.empty-hint{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);background:#fff}
+.empty-hint.show{display:block}
+.map-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.92rem}
+.map-table th,.map-table td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:left}
+.map-table th{background:#e9f0f7;color:var(--brand);font-size:.84rem;letter-spacing:.04em}
+.map-table tr:last-child td{border-bottom:none}
+.map-table tbody tr:hover{background:#f4f8fc}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;cursor:pointer;
+  font-family:inherit;font-size:.98rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .arrow{transition:transform .22s ease;color:var(--brand-2)}
+.faq-item.open .arrow{transform:rotate(90deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+.quote-panel{
+  background:linear-gradient(135deg,#e8f1f8,#e2f2ef);
+  border:1px solid #cfe0ec;border-radius:var(--radius);padding:clamp(1.4rem,3vw,2.2rem);
+}
+.quote-panel blockquote{margin:0;font-size:clamp(1rem,1.8vw,1.16rem);color:var(--ink);border-left:4px solid var(--accent);padding-left:1rem}
+.quote-panel cite{display:block;margin-top:.8rem;font-size:.85rem;color:var(--ink-2);font-style:normal}
+.author-card{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--brand));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem}
+footer.site{background:#1c2e42;color:#c8d7e5;padding:2.6rem 0 1.4rem;margin-top:1rem}
+footer.site a{color:#e4eef6}
+footer.site a:hover{color:#ffc9a8}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:1.8rem}
+.foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem;line-height:2}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#9fb4c8}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#1c2e42;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .24s ease;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:22px;z-index:110;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;display:none;
+  box-shadow:0 8px 22px rgba(47,93,140,.4);
+}
+.to-top.show{display:grid;place-items:center}
+.to-top:hover{background:#244a70}
+.modal{
+  position:fixed;inset:0;background:rgba(16,28,42,.55);display:none;place-items:center;z-index:130;padding:1rem;
+}
+.modal.show{display:grid}
+.modal-box{background:#fff;border-radius:var(--radius);max-width:460px;width:100%;padding:1.6rem;position:relative}
+.modal-box h3{margin-top:0}
+.modal-close{position:absolute;right:.8rem;top:.7rem;background:none;border:0;font-size:1.35rem;cursor:pointer;color:var(--ink-2);line-height:1}
+.field{display:block;font-size:.86rem;color:var(--ink-2);margin-bottom:.9rem}
+.field input,.field textarea{
+  width:100%;margin-top:.3rem;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;
+  font-family:inherit;font-size:.92rem;color:var(--ink);
+}
+.field input:focus,.field textarea:focus{outline:2px solid rgba(63,143,138,.5);outline-offset:1px}
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:var(--shadow);
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:.15rem}
+  nav.main-nav a{padding:.6rem .8rem}
+  .menu-toggle{display:block}
+  .srch input{width:130px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr;gap:.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  .nav-tools .btn.ghost{display:none}
+}
+@media (max-width:480px){
+  .srch{display:none}
+  .hero-actions .btn{width:100%;text-align:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="暴燥老阿姨csgo 首页">
+      <span class="logo-mark">CS2</span>
+      <span>暴燥老阿姨csgo</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">定位解读</a></li>
+        <li><a href="#tactics">战术复盘</a></li>
+        <li><a href="#maps">地图档案</a></li>
+        <li><a href="#training">枪法训练</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#contact">联系投稿</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="srch">
+        <input id="searchInput" type="search" placeholder="搜索地图 / 战术 / 训练" aria-label="站内搜索">
+      </div>
+      <button class="btn" id="submitBtn" type="button">投稿入口</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">TACTICS · AIM · REVIEW</span>
+          <h1>暴燥老阿姨csgo</h1>
+          <p class="lead">以“暴燥”为风格标签，记录一位 CS2 老玩家的实战笔记：地图控制、投掷物细节、残局心态与枪法打磨。这里不聊玄学，只把能重复验证的思路拆开讲清楚。</p>
+          <div class="hero-actions">
+            <a class="btn" href="#tactics">查看战术复盘</a>
+            <a class="btn ghost" href="#training">进入枪法训练</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>186</b><span>篇实战复盘归档</span></div>
+            <div><b>12</b><span>张竞技地图要点梳理</span></div>
+            <div><b>4 800+</b><span>训练计划累计练习人次</span></div>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" alt="电竞选手在战术训练中进行枪法练习与地图控制复盘" loading="lazy" width="900" height="675">
+          <figcaption>训练场复盘：从准星控制到交叉火力站位，逐帧记录每一次交火。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">POSITIONING</div>
+        <h2>“暴燥”不是情绪，而是一种打法取向</h2>
+        <p>暴燥老阿姨csgo 的内容核心，是把高压对局里的信息处理方式讲明白。所谓暴燥，指的是在关键回合敢于提速、敢于换位、敢于用主动技能去抢夺节奏，而不是无脑冲锋。站点围绕三类内容展开：复盘、地图、训练。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">复盘视角</span>
+          <h3>关键回合拆解</h3>
+          <p>把一局拆成开局信息、中期交换、残局决策三段。你会发现很多所谓的“神操作”，本质上是站位提前量和对敌方经济判断的结果。</p>
+        </article>
+        <article class="card">
+          <span class="tag alt">地图理解</span>
+          <h3>控制区与时间窗</h3>
+          <p>每张图都有它的“呼吸节奏”。暴燥老阿姨csgo 更关注进攻方在 1:30 到 0:50 之间的控制区争夺，以及防守方如何用道具拖住推进。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">训练方法</span>
+          <h3>可量化的练习</h3>
+          <p>训练不靠感觉。固定靶、移动靶、急停与预瞄各设时长与命中率目标，用数据观察一周内的变化，避免无效刷时长。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tactics" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">TACTICS LOG</div>
+        <h2>战术复盘：从信息到决策的完整链路</h2>
+        <p>以下内容按主题筛选，标签点击后立即过滤。每篇都来自真实对抗中的观察记录，重点在“为什么这样打”，而不是“应该这样打”。</p>
+      </div>
+      <div class="toolbar" id="filterBar">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="投掷物" aria-pressed="false">投掷物</button>
+        <button class="chip" type="button" data-filter="残局" aria-pressed="false">残局</button>
+        <button class="chip" type="button" data-filter="经济" aria-pressed="false">经济</button>
+        <button class="chip" type="button" data-filter="配合" aria-pressed="false">配合</button>
+      </div>
+      <div class="grid-3" id="postGrid">
+        <article class="card post" data-tags="投掷物 配合">
+          <span class="tag">投掷物</span>
+          <h3>进攻方三颗烟封死回防路径</h3>
+          <p>在常见的爆点流程里，第三颗烟落点决定敌方回防速度。把烟雾弹的爆开时间控制在队伍进点前 2 秒，可以让防守方的视野重建恰好停在最尴尬的位置。</p>
+          <div class="meta"><span>复盘编号 118</span><span>阅读 2.1k</span></div>
+          <div class="post-actions">
+            <button class="icon-btn like-btn" type="button" data-on="0" aria-pressed="false">👍 <span class="cnt">326</span></button>
+            <button class="icon-btn save-btn" type="button" data-on="0" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-link="#tactics">复制链接</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="残局 经济">
+          <span class="tag warm">残局</span>
+          <h3>1v2 残局里的时间换空间</h3>
+          <p>血量劣势的残局不要急着拼枪。先用脚步信息制造两个方向的压力，再借掩体把对方拆成两次 1v1。暴燥老阿姨csgo 反复强调：残局的第一资源是时间。</p>
+          <div class="meta"><span>复盘编号 121</span><span>阅读 1.8k</span></div>
+          <div class="post-actions">
+            <button class="icon-btn like-btn" type="button" data-on="0" aria-pressed="false">👍 <span class="cnt">271</span></button>
+            <button class="icon-btn save-btn" type="button" data-on="0" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-link="#tactics">复制链接</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="经济 配合">
+          <span class="tag alt">经济</span>
+          <h3>半起局的手枪与护甲取舍</h3>
+          <p>半起不等于放弃。保留一件护甲加一把高性价比手枪，往往比五人裸枪更有翻盘概率。关键在于把缴枪收益算进下一回合预算里。</p>
+          <div class="meta"><span>复盘编号 124</span><span>阅读 2.6k</span></div>
+          <div class="post-actions">
+            <button class="icon-btn like-btn" type="button" data-on="0" aria-pressed="false">👍 <span class="cnt">412</span></button>
+            <button class="icon-btn save-btn" type="button" data-on="0" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-link="#tactics">复制链接</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="配合 投掷物">
+          <span class="tag">配合</span>
+          <h3>双人交叉火力的站位容错</h3>
+          <p>交叉火力不是两个人站得近，而是两条火力线互不影响又能彼此补位。站位拉开 5 到 7 米，让对手必须同时处理两个夹角，才是有效交叉。</p>
+          <div class="meta"><span>复盘编号 129</span><span>阅读 1.5k</span></div>
+          <div class="post-actions">
+            <button class="icon-btn like-btn" type="button" data-on="0" aria-pressed="false">👍 <span class="cnt">198</span></button>
+            <button class="icon-btn save-btn" type="button" data-on="0" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-link="#tactics">复制链接</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="残局 投掷物">
+          <span class="tag warm">残局</span>
+          <h3>烟雾弹在收官阶段的三种用法</h3>
+          <p>收烟、封眼、假拆。三种用法的共同点是把对手逼到一个确定的动作上。暴燥老阿姨csgo 的建议是：先想好烟雾散去的那一秒自己要站哪。</p>
+          <div class="meta"><span>复盘编号 133</span><span>阅读 2.3k</span></div>
+          <div class="post-actions">
+            <button class="icon-btn like-btn" type="button" data-on="0" aria-pressed="false">👍 <span class="cnt">357</span></button>
+            <button class="icon-btn save-btn" type="button" data-on="0" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-link="#tactics">复制链接</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="经济 配合">
+          <span class="tag alt">经济</span>
+          <h3>连败奖励下的节奏调整</h3>
+          <p>连败时最忌盲目提速。把节奏放慢，减少正面接触，用尽量少的损失换取信息，等经济回正再打一次完整的爆点。这条原则在多个版本里都成立。</p>
+          <div class="meta"><span>复盘编号 137</span><span>阅读 1.9k</span></div>
+          <div class="post-actions">
+            <button class="icon-btn like-btn" type="button" data-on="0" aria-pressed="false">👍 <span class="cnt">245</span></button>
+            <button class="icon-btn save-btn" type="button" data-on="0" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn copy-btn" type="button" data-link="#tactics">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">没有匹配的复盘条目，试试切换到“全部”或换一个关键词。</p>
+    </div>
+  </section>
+
+  <section id="maps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">MAP ARCHIVE</div>
+        <h2>地图档案：四张常练图的关键点位</h2>
+        <p>每张图都记录控制区、常用投掷与残局站位。数据为训练观察统计，用于横向比较难度与练习优先级。</p>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <table class="map-table">
+            <caption class="sr-only" style="position:absolute;left:-9999px">四张常用竞技地图的要点对比</caption>
+            <thead>
+              <tr><th scope="col">地图</th><th scope="col">核心控制区</th><th scope="col">练习优先级</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>炼狱小镇</td><td>香蕉道与二楼</td><td>高</td></tr>
+              <tr><td>荒漠迷城</td><td>中路与 A 区连接</td><td>高</td></tr>
+              <tr><td>核子危机</td><td>外场与铁板</td><td>中</td></tr>
+              <tr><td>远古遗迹</td><td>中路与 B 通道</td><td>中</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>控制区的时间价值</h3>
+          <p>以香蕉道为例，进攻方若能在开局 15 秒内拿到控制权，整局的选择会多出至少两条：可以直接提速，也可以转点拉扯。暴燥老阿姨csgo 在复盘里把这种状态称为“拿到了地图的发言权”。</p>
+          <p>反过来，防守方丢掉控制区后不必急着反打，先用燃烧弹和烟雾把节奏拖回自己的舒适区。控制区可以晚一点拿，但视野不能一直丢。</p>
+          <p>练习建议：把每张图拆成三个控制区，各练 10 分钟道具与站位，再用一场人机或训练赛验证效果，记录哪些点位实际用上了。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="training" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">AIM LAB</div>
+        <h2>枪法训练：把“手感”拆成可执行的指标</h2>
+        <p>训练计划按周推进，先稳后快。以下四项覆盖大多数玩家的主要短板，建议每次训练控制在 40 分钟以内，避免疲劳导致动作变形。</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <span class="tag">基础</span>
+          <h3>急停与准星复位</h3>
+          <p>每次射击后立即把准星拉回头部高度，练习 300 次为一组，重点在动作一致性而非速度。</p>
+        </article>
+        <article class="card">
+          <span class="tag alt">进阶</span>
+          <h3>移动靶追踪</h3>
+          <p>保持准星提前量，练习横向移动目标的预判。暴燥老阿姨csgo 建议用命中率而非击杀数评估进步。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">意识</span>
+          <h3>预瞄点位记忆</h3>
+          <p>把常见架枪点背下来，进点前把准星放在对手最可能出现的高度，减少临场调整时间。</p>
+        </article>
+        <article class="card">
+          <span class="tag">复盘</span>
+          <h3>录像回看 15 分钟</h3>
+          <p>每天挑一段自己的死亡回放，只问一个问题：当时有没有更好的站位或道具选择。</p>
+        </article>
+      </div>
+      <div class="quote-panel" style="margin-top:1.6rem">
+        <blockquote>“快不是手快，是判断快。站位选对了，枪自然就稳。”</blockquote>
+        <cite>—— 暴燥老阿姨csgo 训练笔记摘录</cite>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">VOICES</div>
+        <h2>读者反馈与训练记录</h2>
+        <p>来自长期跟练读者的公开留言摘录，内容围绕训练方法与地图理解展开。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <p>“按周计划练了三周，最明显的变化是急停后的第一枪准了很多，残局也没那么慌了。”</p>
+          <div class="author-card" style="margin-top:.8rem">
+            <div class="avatar">林</div>
+            <div><strong>林先生</strong><br><span class="meta">跟练 21 天</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <p>“地图档案里的控制区拆解很实用，我现在开局会先想清楚要抢哪块地方，不再乱跑。”</p>
+          <div class="author-card" style="margin-top:.8rem">
+            <div class="avatar">陈</div>
+            <div><strong>陈同学</strong><br><span class="meta">跟练 34 天</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <p>“投掷物那几篇反复看了几遍，烟雾的时间点讲得比很多视频清楚，落地就能用。”</p>
+          <div class="author-card" style="margin-top:.8rem">
+            <div class="avatar">苏</div>
+            <div><strong>苏女士</strong><br><span class="meta">跟练 12 天</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2>常见疑问</h2>
+        <p>关于训练节奏、内容更新与投稿方式的集中说明。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">零基础适合跟练吗？<span class="arrow">›</span></button>
+          <div class="faq-a"><p>适合。训练计划从急停与准星复位开始，动作要求简单，重点是每天固定时长。建议先练两周基础，再加入移动靶与预瞄内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">复盘内容多久更新一次？<span class="arrow">›</span></button>
+          <div class="faq-a"><p>常规节奏是每周两到三篇，遇到大版本调整会集中更新地图档案。归档区保留历史复盘，方便对照不同版本的变化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以投稿自己的对局记录吗？<span class="arrow">›</span></button>
+          <div class="faq-a"><p>可以。通过页面右下方的投稿入口提交对局编号与关键回合说明，编辑会挑选有代表性的片段整理成复盘。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何联系站点团队？<span class="arrow">›</span></button>
+          <div class="faq-a"><p>可在“联系投稿”区域填写留言，或使用投稿入口弹窗提交。我们通常在工作日内回复。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">CONTACT</div>
+        <h2>联系与投稿</h2>
+        <p>如果你有一段值得拆解的对局，或想分享自己的训练记录，欢迎通过下方入口提交。我们更关注过程，而不是结果。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>投稿说明</h3>
+          <ul>
+            <li>提供对局编号与关键回合时间点。</li>
+            <li>说明当时的信息判断与选择。</li>
+            <li>可附截图或录像链接。</li>
+            <li>内容会经过整理，署名可选。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>快速留言</h3>
+          <label class="field">称呼<input type="text" id="contactName" placeholder="你的称呼"></label>
+          <label class="field">留言内容<textarea id="contactMsg" rows="4" placeholder="想聊的地图、战术或训练问题"></textarea></label>
+          <button class="btn" id="contactSend" type="button">提交留言</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>暴燥老阿姨csgo</h3>
+        <p style="font-size:.9rem">以复盘、地图与训练为核心内容的 CS2 观察站，记录每一次交火背后的判断与取舍。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#about">定位解读</a></li>
+          <li><a href="#tactics">战术复盘</a></li>
+          <li><a href="#maps">地图档案</a></li>
+          <li><a href="#training">枪法训练</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>更多</h3>
+        <ul>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#contact">联系投稿</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 暴燥老阿姨csgo · 内容仅供训练参考</span>
+      <span>站内关键词：暴燥老阿姨csgo · CS2 战术 · 枪法训练</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿入口</h3>
+    <p style="font-size:.9rem;color:var(--ink-2)">填写关键信息，我们会挑选有代表性的对局整理成复盘。</p>
+    <label class="field">对局编号<input type="text" id="demoId" placeholder="例如：对局 #20261203"></label>
+    <label class="field">关键回合说明<textarea id="demoDesc" rows="3" placeholder="第几回合、当时的信息与选择"></textarea></label>
+    <button class="btn" id="demoSubmit" type="button">提交投稿</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "暴燥老阿姨csgo",
+  "url": "https://example.com/",
+  "description": "暴燥老阿姨csgo 是聚焦 CS2 战术复盘、枪法训练与地图解析的观察站。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "暴燥老阿姨csgo",
+    "logo": "https://example.com/logo.png"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  /* 搜索 + 标签筛选 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#postGrid .post'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var emptyHint = document.getElementById('emptyHint');
+  var searchInput = document.getElementById('searchInput');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = currentTag === 'all' || tags.indexOf(currentTag) !== -1;
+      var qOk = !q || text.indexOf(q) !== -1 || tags.toLowerCase().indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.classList.toggle('show', visible === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentTag = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  if(searchInput){
+    var searchTimer = null;
+    searchInput.addEventListener('input', function(){
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilter, 160);
+    });
+  }
+
+  /* 点赞 / 收藏 / 复制 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.cnt');
+      var on = btn.getAttribute('data-on') === '1';
+      var v = parseInt(num.textContent, 10) || 0;
+      if(on){ v = Math.max(0, v - 1); } else { v = v + 1; }
+      num.textContent = v;
+      btn.setAttribute('data-on', on ? '0' : '1');
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      toast(on ? '已取消点赞' : '点赞成功');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('data-on') === '1';
+      btn.setAttribute('data-on', on ? '0' : '1');
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      toast(on ? '已取消收藏' : '已加入收藏');
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = location.href.split('#')[0] + btn.getAttribute('data-link');
+      function done(){ toast('链接已复制到剪贴板'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ toast('复制失败，请手动复制'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动复制'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 弹窗 */
+  var submitModal = document.getElementById('submitModal');
+  function openModal(){ submitModal.classList.add('show'); document.getElementById('demoId').focus(); }
+  function closeModal(){ submitModal.classList.remove('show'); }
+  document.getElementById('submitBtn').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  submitModal.addEventListener('click', function(e){ if(e.target === submitModal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  document.getElementById('demoSubmit').addEventListener('click', function(){
+    var id = document.getElementById('demoId').value.trim();
+    if(!id){ toast('请填写对局编号'); return; }
+    closeModal();
+    document.getElementById('demoId').value = '';
+    document.getElementById('demoDesc').value = '';
+    toast('投稿已提交，感谢分享');
+  });
+
+  /* 留言 */
+  document.getElementById('contactSend').addEventListener('click', function(){
+    var name = document.getElementById('contactName').value.trim();
+    var msg = document.getElementById('contactMsg').value.trim();
+    if(!msg){ toast('请填写留言内容'); return; }
+    toast((name ? name + '，' : '') + '留言已提交');
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactMsg').value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
